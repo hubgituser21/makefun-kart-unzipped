@@ -41,6 +41,11 @@ export class ThreadAndFluff {
     }
   }
 
+  /** Snips flying off the slider while a zip is on the move. */
+  unzip([x, y, z]) {
+    for (let i = 0; i < 3; i++) this.snip(x, y - 0.6, z, i ? PARTY[1] : PARTY[5], 9, 0, 0, 0.16);
+  }
+
   /** React to one race event. */
   react(event) {
     const k = event.kart;

@@ -23,7 +23,7 @@ export function layPockets(track) {
     while (!clearOfForks(s)) s += 6;
     if (s < 78 + track.length - 60) addRow(s % track.length);
   }
-  for (const z of track.zips) { addRow((z.entryS + z.span * 0.52) % track.length); addRow(z.gateS - 11, z.ribbon, z.index, 3); }
+  for (const z of track.zips) { addRow((z.entryS + z.span * 0.52) % track.length); addRow(z.gateS - 24, z.ribbon, z.index, 3); }
   return pockets;
 }
 

@@ -12,13 +12,15 @@ import { stepSlipstream } from './slipstream.js';
 import { countLap, rankKarts } from './lap-counter.js';
 import { makeBrain, driveRival } from './rival-ai.js';
 import { hitKart } from './spin-out.js';
+import { paceRivals, FULL_PACE } from './rival-pace.js';
 
 export const STEP = 1 / 60;
 const FORK = 52;
 
 export class RaceDay {
-  constructor(track, { seed = 1, player = 0, grid = null, autopilot = false, racers = RACERS, skill = 1, pilot = 1.04, slot = racers.length - 1 } = {}) {
+  constructor(track, { seed = 1, player = 0, grid = null, autopilot = false, racers = RACERS, level = FULL_PACE, pilot = 1.04, slot = racers.length - 1 } = {}) {
     this.track = track;
+    this.level = level;
     this.dice = makeDice(seed);
     this.clock = -COUNTDOWN;
     this.events = [];
@@ -29,7 +31,7 @@ export class RaceDay {
     this.zips = track.zips.map(makeZip);
     this.pockets = layPockets(track);
     this.hotSeams = layHotSeams(track);
-    this.brains = this.karts.map((k) => makeBrain(k, this.dice, k === this.player ? pilot : this.dice.between(0.9, 1.02) * skill));
+    this.brains = this.karts.map((k) => makeBrain(k, this.dice, k === this.player ? pilot : this.dice.between(0.9, 1.02) * level.skill));
     lineUpGrid(this.karts, grid ?? this.drawGrid(slot), track);
     for (const k of this.karts) { k.ribbon = track.hem; this.settle(k); }
     this.order = rankKarts(this.karts);
@@ -124,6 +126,7 @@ export class RaceDay {
       return;
     }
     if (before < 0) this.dropFlag();
+    paceRivals(this);
     for (const kart of this.karts) {
       const controls = this.controlsFor(kart, player);
       if (controls.use) throwItem(this, kart);

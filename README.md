@@ -39,7 +39,8 @@ pincushion) round the hems of four garments, and every garment has a giant zip t
 - Tuck in behind a rival for a slipstream. Hold the throttle on "1" for a fast start.
 - The chalk dashes on the ribbon mark the racing line.
 
-Race the four-track Grand Prix, a single race, or a time trial for gold, silver and bronze.
+Race the four-track Grand Prix, a single race, or a time trial for gold, silver and bronze. Three levels set how fast the
+rivals are: on SLOW STITCH they also wait for anyone they have left behind, on LOCK STITCH you will need every drift.
 
 ## Run it
 
@@ -56,7 +57,7 @@ node --test tests/
 ```
 
 The tests race all four tracks and check that every kart finishes, that no lap can be cheated, that the zip rule always
-holds, and that one hit is one spin.
+holds, that each level is quicker than the last, and that one hit is one spin.
 
 ---
 

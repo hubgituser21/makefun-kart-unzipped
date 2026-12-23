@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { TRACKS, LAPS } from '../game/src/track/track-list.js';
 import { buildTrack } from '../game/src/track/track-ribbon.js';
+import { LEVELS } from '../game/src/race/rival-pace.js';
 import { RaceDay, STEP } from '../game/src/race/race-day.js';
 import { timeZips } from '../game/src/race/zip-stopwatch.js';
 import { hemDistance } from '../game/src/race/lap-counter.js';
@@ -113,6 +114,15 @@ test('a thimble soaks up one hit', () => {
   assert.equal(hitKart(kart, 'needle', null, events), false);
   assert.equal(kart.thimble, 0);
   assert.equal(kart.spin, null);
+});
+
+test('each level is quicker than the one below, and rivals wait for a player left behind', () => {
+  const track = timeZips(buildTrack(TRACKS[0]));
+  const mean = LEVELS.map((level) => { const race = new RaceDay(track, { seed: 9, player: -1, level }); while (!race.over) race.step(); return race.karts.reduce((n, k) => n + k.finishTime, 0) / race.karts.length; });
+  assert.ok(mean[0] > mean[1] && mean[1] > mean[2], mean.map((t) => t.toFixed(1)).join(' > '));
+  const race = new RaceDay(track, { seed: 9, level: LEVELS[0] });
+  while (race.clock < 12) race.step({});
+  assert.ok(race.karts.every((k) => k === race.player || k.effort < LEVELS[0].pace));
 });
 
 test('the same seed runs the same race', () => {

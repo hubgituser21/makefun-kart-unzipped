@@ -9,7 +9,7 @@ export const PIN_ROOM = 2.0;
 
 export function makeKart(racer, index) {
   return {
-    racer, index, x: 0, z: 0, y: 0, heading: 0, course: 0, speed: 0, lean: 0, slide: 0, lift: 0, pitch: 0,
+    racer, index, effort: 1, x: 0, z: 0, y: 0, heading: 0, course: 0, speed: 0, lean: 0, slide: 0, lift: 0, pitch: 0,
     pushX: 0, pushZ: 0, drift: 0, driftHeld: false, charge: 0, stage: 0, hop: 0,
     boost: 0, boostKind: 0, iron: 0, reel: null, thimble: 0, draft: 0, snagged: 0, spin: null, spinAngle: 0, guard: 0, hitsTaken: 0, turnsSpun: 0,
     item: null, dealing: 0, route: -1, sample: 0, s: 0, d: 0, rough: false,
@@ -19,7 +19,7 @@ export function makeKart(racer, index) {
 }
 
 function topSpeed(kart) {
-  let top = TOP_SPEED * kart.racer.pace * (1 + DRAFT_SPEED * kart.draft);
+  let top = TOP_SPEED * kart.racer.pace * kart.effort * (1 + DRAFT_SPEED * kart.draft);
   if (kart.boost > 0) top *= BOOST_SPEED;
   else if (kart.rough && kart.iron <= 0) top *= ROUGH_SPEED;
   if (kart.route >= 0) top *= SATIN_SPEED;

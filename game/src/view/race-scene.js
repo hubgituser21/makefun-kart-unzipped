@@ -3,12 +3,12 @@
 import { sewTrack, plantPins, hangChevrons } from './track-mesh.js';
 import { spreadCloth, scatterHaberdashery, raiseHorizon, hangClouds, buildSewingMachine, buildFinishBanner, hangBunting, buildSpool } from './sewing-table.js';
 import { buildKart, WHEEL_AT } from './kart-models.js';
-import { ZipGate } from './zip-gate-mesh.js';
+import { ZipGate, sliderHeight } from './zip-gate-mesh.js';
 import { buildItemMeshes, buildPocket, buildHotSeam, buildChalkPatch, buildBurst, buildTassel } from './item-models.js';
 import { PegCrowd } from './peg-crowd.js';
 import { ThreadAndFluff } from './thread-and-fluff.js';
 import { MeshMaker, THREAD } from './mesh-maker.js';
-import { chain, move, scale, stand, turnX, turnY, turnZ, unit } from './matrices.js';
+import { chain, move, scale, stand, transform, turnX, turnY, turnZ, unit } from './matrices.js';
 import { RACERS } from '../race/racers.js';
 import { COUNTDOWN } from '../race/grid-start.js';
 import { LAPS } from '../track/track-list.js';
@@ -71,6 +71,7 @@ export class RaceScene {
     this.bursts = this.bursts.filter((b) => b.age < 0.5);
     for (const k of race.karts) k.isPlayer = k === race.player;
     if (race.clock >= 0) this.fluff.trail(race);
+    for (const zip of race.zips) if (zip.state === 'opening' || zip.state === 'shutting') this.fluff.unzip(transform(this.gates[zip.index].matrix, [0, sliderHeight(zip.open), 3.4]));
     this.fluff.step(dt);
     this.time += dt;
   }

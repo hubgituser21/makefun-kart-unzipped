@@ -3,6 +3,7 @@ import { RaceDay, STEP } from './race/race-day.js';
 import { COUNTDOWN } from './race/grid-start.js';
 import { timeZips, timePar } from './race/zip-stopwatch.js';
 import { CupStandings } from './race/cup-standings.js';
+import { LEVELS } from './race/rival-pace.js';
 import { keepTime, medalFor } from './race/best-times.js';
 import { zipInQuestion } from './race/zip-decision.js';
 import { RACERS } from './race/racers.js';
@@ -12,7 +13,7 @@ import { Stage } from './view/gl-stage.js';
 import { RaceScene } from './view/race-scene.js';
 import { ChaseCamera, sweepGrid, circleWinner } from './view/chase-camera.js';
 import { RaceHud } from './ui/race-hud.js';
-import { MenuScreens, LEVELS } from './ui/menu-screens.js';
+import { MenuScreens } from './ui/menu-screens.js';
 import { photographModels } from './ui/item-icons.js';
 import { Controls } from './ui/controls.js';
 import { SoundEffects } from './sound/sound-effects.js';
@@ -82,7 +83,7 @@ class UnzippedGP {
   beginRace() {
     const { mode, racer, level, track } = this.choice, solo = mode === 'trial';
     const id = mode === 'cup' ? this.cup.track.id : track;
-    this.setRace(new RaceDay(this.tracks[id], { seed: Math.floor(performance.now()), player: solo ? 0 : racer, racers: solo ? [RACERS[racer]] : RACERS, grid: solo ? [0] : null, skill: LEVELS[level].skill, slot: solo ? 0 : this.slot }));
+    this.setRace(new RaceDay(this.tracks[id], { seed: Math.floor(performance.now()), player: solo ? 0 : racer, racers: solo ? [RACERS[racer]] : RACERS, grid: solo ? [0] : null, level: LEVELS[level], slot: solo ? 0 : this.slot }));
     if (solo) this.race.pockets = [];
     this.mode = 'race';
     this.say(`${this.race.track.def.name}. ${this.race.track.def.blurb}`);

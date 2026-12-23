@@ -1,11 +1,10 @@
 // Title, racer, track, results, podium and pause screens: felt buttons that work with keys or mouse.
+import { LEVELS } from '../race/rival-pace.js';
 import { writeText } from './stitched-lettering.js';
 import { feltPatch, contentCount, placeText, SLOGAN, CREAM, INK, RED, GOLD, TEAL, NAVY, DENIM } from './race-hud.js';
 import { RACERS } from '../race/racers.js';
 import { TRACKS } from '../track/track-list.js';
 import { bestTime, clockText, medalFor, medalTimes } from '../race/best-times.js';
-
-export const LEVELS = [{ name: 'SLOW STITCH', skill: 0.84 }, { name: 'TOP STITCH', skill: 1 }, { name: 'LOCK STITCH', skill: 1.14 }];
 
 export class MenuScreens {
   constructor(portraits) { this.portraits = portraits; this.focus = 0; this.buttons = []; this.name = ''; }

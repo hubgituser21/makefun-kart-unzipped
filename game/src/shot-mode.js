@@ -6,10 +6,10 @@ import { zipInQuestion } from './race/zip-decision.js';
 import { ChaseCamera, sweepGrid, circleWinner } from './view/chase-camera.js';
 
 const SHOTS = {
-  cover: { track: 'mitten', seed: 32, slot: 5, until: (r) => r.player.lap === 2 && r.player.pulling && r.zips[0].open > 0.69, slogan: true, counts: true },
+  cover: { track: 'mitten', seed: 296, slot: 4, until: (r) => r.player.lap === 2 && r.player.pulling && r.zips[0].open > 0.662, slogan: true, counts: true },
   grid: { track: 'tee', seed: 3, slot: 1, until: (r) => r.clock > -2.96, view: 'grid' },
   hit: { track: 'sock', seed: 10, slot: 2, until: (r) => r.clock > 7 && r.events.some((e) => e.type === 'hit' && e.by === r.player), after: 17 },
-  finish: { track: 'shorts', seed: 44, slot: 2, until: (r) => r.player.finished, view: 'finish', after: 12 },
+  finish: { track: 'shorts', seed: 25, slot: 1, until: (r) => r.player.finished, view: 'finish', after: 12 },
 };
 
 export function takeShot(game, name, changes = {}) {

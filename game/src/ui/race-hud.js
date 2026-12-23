@@ -67,7 +67,7 @@ export class RaceHud {
     if (slogan) SLOGAN.forEach((line, i) => writeText(pen, line, width / 2, 50 + i * 44, 32, { align: 'center', color: i ? CREAM : GOLD, thread: i ? RED : INK, weight: 1.35, rim: 1 }));
     if (race.clock >= 0 && !me.finished) this.drawDecision(pen, race, me, width, floor);
     if (counts) writeText(pen, contentCount(), width / 2, height - 12, 18, { align: 'center', color: CREAM, weight: 1.15, rim: 1.1 });
-    this.drawCountdown(pen, race, width, height);
+    this.drawCountdown(pen, race, width, height * (slogan ? 0.3 : 0.17));
     this.drawBanner(pen, width, height, slogan);
   }
 
@@ -152,11 +152,11 @@ export class RaceHud {
     });
   }
 
-  drawCountdown(pen, race, width, height) {
+  drawCountdown(pen, race, width, top) {
     const n = countdownNumber(race.clock);
     if (n === null || race.clock < -3.3) return;
     const beat = ((race.clock % 1) + 1) % 1, size = 150 + 50 * Math.max(0, 1 - beat * 4);
-    writeText(pen, n === 0 ? 'GO!' : n, width / 2, height * 0.17 + size / 2, size, { align: 'center', color: n === 0 ? '#35d07a' : GOLD, thread: INK, weight: 1.5, rim: 0.6 });
+    writeText(pen, n === 0 ? 'GO!' : n, width / 2, top + size / 2, size, { align: 'center', color: n === 0 ? '#35d07a' : GOLD, thread: INK, weight: 1.5, rim: 0.6 });
   }
 
   drawBanner(pen, width, height, low) {
