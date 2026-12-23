@@ -1,6 +1,6 @@
 [
   { "name": "01-cover.jpg", "query": "?shot=cover" },
   { "name": "02-grid.jpg", "query": "?shot=grid" },
-  { "name": "03-hit.jpg", "query": "?shot=hit" },
+  { "name": "03-zip-shut.jpg", "query": "?shot=shut" },
   { "name": "04-finish.jpg", "query": "?shot=finish" }
 ]

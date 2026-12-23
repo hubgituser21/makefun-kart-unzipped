@@ -32,13 +32,19 @@ export class ThreadAndFluff {
     if (this.snips.length < SNIPS) this.snips.push({ x, y, z, vx: vx + d.between(-1, 1) * speed, vy: d.between(0.4, 1.2) * speed, vz: vz + d.between(-1, 1) * speed, size: size * d.between(0.7, 1.3), age: 0, life: d.between(0.5, 1.1), turn: d.roll() * 6, whirl: d.between(-9, 9), axis: d.roll() * 6, rgb: Array.isArray(color) ? color : rgb(color), long: d.between(1, 2.2), fall: 16 });
   }
 
-  confetti(x, y, z, amount, spread) {
+  confetti(x, y, z, amount, spread, speed = 5) {
     const d = this.dice;
     for (let i = 0; i < amount; i++) {
-      this.snip(x + d.between(-spread, spread), y + d.between(-1, 3), z + d.between(-spread, spread), d.pick(PARTY), 5, 0, 0, 0.17);
+      this.snip(x + d.between(-spread, spread), y + d.between(-1, 3), z + d.between(-spread, spread), d.pick(PARTY), speed, 0, 0, 0.17);
       const s = this.snips[this.snips.length - 1];
       if (s) { s.fall = 5; s.life = d.between(1.6, 3.4); }
     }
+  }
+
+  /** Two party poppers at the finish, one at each hem, so that the word on the banner between them stays clear. */
+  popAtBothHems({ ribbon, s }) {
+    const at = ribbon.at(s), wide = ribbon.halfWidth + 1.5;
+    for (const side of [-wide, wide]) this.confetti(at.x - at.tz * side, at.y + 4, at.z + at.tx * side, 38, 2.2, 3.4);
   }
 
   /** Snips flying off the slider while a zip is on the move. */
@@ -55,7 +61,7 @@ export class ThreadAndFluff {
     if (event.type === 'pins' || event.type === 'bump') for (let i = 0; i < 5; i++) this.snip(k.x, k.y + 0.7, k.z, '#fff4e0', 4);
     if (event.type === 'boost') for (let i = 0; i < 14; i++) this.snip(k.x - Math.cos(k.heading) * 1.8, k.y + 0.6, k.z - Math.sin(k.heading) * 1.8, THREAD_STAGES[Math.max(1, event.stage)].color, 5, 0, 0, 0.15);
     if (event.type === 'zip-open' || event.type === 'zip-closed') { const g = event.zip.lane.ribbon.at(event.zip.lane.gateS); for (let i = 0; i < 34; i++) this.snip(g.x, g.y + 2 + i * 0.3, g.z, i % 2 ? '#ffc21f' : '#fff4e0', 7, 0, 0, 0.17); }
-    if (event.type === 'finish') this.confetti(k.x, k.y + 7, k.z, 90, 8);
+    if (event.type === 'finish') this.popAtBothHems(k);
   }
 
   /** Trails that depend on what every kart is doing right now. */

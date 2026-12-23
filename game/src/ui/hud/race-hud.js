@@ -30,7 +30,7 @@ export class RaceHud {
     drawItem(pen, this.icons, me, height, time, counts);
     const floor = height - (counts ? 37 : 14);
     if (slogan) SLOGAN.forEach((line, i) => writeText(pen, line, width / 2, 50 + i * 44, 32, { align: 'center', color: i ? CREAM : GOLD, thread: i ? RED : INK, weight: 1.35, rim: 1 }));
-    if (race.clock >= 0 && !me.finished) drawDecision(pen, race, me, width, floor);
+    if (race.clock >= 0 && !me.finished && !this.news.big) drawDecision(pen, race, me, width, floor);
     if (counts) writeText(pen, contentCount(), width / 2, height - 12, 18, { align: 'center', color: CREAM, weight: 1.15, rim: 1.1 });
     drawCountdown(pen, race, width, height * (slogan ? 0.3 : 0.17));
     this.news.draw(pen, width, height, slogan);

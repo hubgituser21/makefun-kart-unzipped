@@ -1,14 +1,15 @@
-// ?shot=cover|grid|hit|finish: runs the real race with the autopilot at the wheel until the moment asked for,
+// ?shot=cover|grid|shut|finish: runs the real race with the autopilot at the wheel until the moment asked for,
 // then draws that one frame. Nothing is posed: the same seed always reaches the same moment.
 import { RaceDay, STEP } from './race/grid-to-flag.js';
 import { COUNTDOWN } from './race/grid-of-eight-and-countdown.js';
 import { zipInQuestion } from './race/pull-the-zip-or-stay-on-the-hem.js';
 import { sweepGrid, circleWinner } from './view/chase-camera.js';
+import { swingOut } from './view/swing-out-when-a-zip-stops-you.js';
 
 const SHOTS = {
   cover: { track: 'mitten', seed: 296, slot: 4, until: (r) => r.player.lap === 2 && r.player.pulling && r.zips[0].open > 0.662, slogan: true, counts: true },
   grid: { track: 'tee', seed: 3, slot: 1, until: (r) => r.clock > -2.96, view: 'grid' },
-  hit: { track: 'sock', seed: 10, slot: 2, until: (r) => r.clock > 7 && r.events.some((e) => e.type === 'hit' && e.by === r.player), after: 17 },
+  shut: { track: 'sock', seed: 105, slot: 3, until: (r) => r.clock > 30 && r.events.some((e) => e.type === 'spin' && e.cause === 'zip' && e.kart === r.player), after: 18 },
   finish: { track: 'shorts', seed: 25, slot: 1, until: (r) => r.player.finished, view: 'finish', after: 12 },
 };
 
@@ -23,7 +24,7 @@ export function takeShot(game, name, changes = {}) {
     scene.notice(race, STEP);
     hud.notice(race, STEP);
     for (const e of race.events) if (e.type === 'hit' && e.by === race.player && e.kart !== race.player) game.camera.glance(e.kart);
-    view = game.camera.follow(race.player, STEP, scene.time, { zipNear: zipInQuestion(race, race.player) !== null });
+    view = swingOut(game.camera.follow(race.player, STEP, scene.time, { zipNear: zipInQuestion(race, race.player) !== null }), race, race.player);
     reached ||= shot.until(race);
     if (reached && after-- <= 0) break;
   }
