@@ -10,7 +10,7 @@ const SHOTS = {
   cover: { track: 'mitten', seed: 296, slot: 4, until: (r) => r.player.lap === 2 && r.player.pulling && r.zips[0].open > 0.662, slogan: true, counts: true },
   grid: { track: 'tee', seed: 3, slot: 1, until: (r) => r.clock > -2.96, view: 'grid' },
   shut: { track: 'sock', seed: 105, slot: 3, until: (r) => r.clock > 30 && r.events.some((e) => e.type === 'spin' && e.cause === 'zip' && e.kart === r.player), after: 18 },
-  finish: { track: 'shorts', seed: 25, slot: 1, until: (r) => r.player.finished, view: 'finish', after: 12 },
+  finish: { track: 'shorts', seed: 1043, slot: 0, until: (r) => r.player.finished, view: 'finish', after: 10 },
 };
 
 export function takeShot(game, name, changes = {}) {

@@ -1,6 +1,6 @@
 // Top corners: your place in the field, the lap you are on and the race clock.
 import { clockText } from '../../race/best-times-and-medals.js';
-import { LAPS } from '../../track/four-garment-tracks.js';
+import { LAPS } from '../../track/sixteen-garment-tracks.js';
 import { CREAM, GOLD, INK, RED } from '../felt-patches.js';
 import { writeText } from '../stitched-lettering.js';
 

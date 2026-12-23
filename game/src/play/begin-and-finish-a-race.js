@@ -3,7 +3,7 @@ import { keepTime, medalFor } from '../race/best-times-and-medals.js';
 import { RACERS } from '../race/eight-racers.js';
 import { RaceDay } from '../race/grid-to-flag.js';
 import { LEVELS } from '../race/three-rival-levels.js';
-import { TRACKS } from '../track/four-garment-tracks.js';
+import { TRACKS } from '../track/sixteen-garment-tracks.js';
 
 /** The title screen, with a race of rivals running behind it. */
 export function goHome(game) {

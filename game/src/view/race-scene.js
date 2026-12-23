@@ -19,12 +19,11 @@ import { MeshMaker, THREAD } from './mesh-maker.js';
 import { chain, move, scale, stand, transform, turnX, turnY, turnZ, unit } from './matrices.js';
 import { RACERS } from '../race/eight-racers.js';
 import { COUNTDOWN } from '../race/grid-of-eight-and-countdown.js';
-import { LAPS } from '../track/four-garment-tracks.js';
+import { LAPS } from '../track/sixteen-garment-tracks.js';
 import { THREAD_STAGES } from '../race/longer-drift-longer-boost.js';
 import { sewLetters } from '../ui/stitched-lettering.js';
 
 export const KART_SIZE = 1.04;
-const SUNS = { mitten: [0.5, 0.74, -0.42], sock: [-0.5, 0.74, -0.45], tee: [0.42, 0.78, 0.44], shorts: [0.55, 0.74, 0.36] };
 
 export class RaceScene {
   constructor(stage) {
@@ -60,9 +59,9 @@ export class RaceScene {
     this.needle = this.world[this.world.length - 1];
     this.finishBanner = { mesh: stage.upload(buildFinishBanner()), matrix: this.machineAt };
     this.world.push(this.finishBanner);
-    this.gates = track.zips.map((lane) => new ZipGate(stage, lane, def.id === 'shorts' ? '#e8402f' : '#2f66c4'));
+    this.gates = track.zips.map((lane) => new ZipGate(stage, lane, def.gate));
     stage.mood = { skyLow: def.sky[0], skyTop: def.sky[1], bounce: '#c08f86', patches: def.patches };
-    stage.sun = unit(SUNS[def.id]);
+    stage.sun = unit(def.sun);
     this.reset();
   }
 

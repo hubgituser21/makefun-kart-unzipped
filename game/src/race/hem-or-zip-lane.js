@@ -24,7 +24,7 @@ export function findRoad(race, kart) {
   if (!early && !late) return;
   const near = Math.round((early ? lane.entryS + on.s : lane.exitS - (lane.ribbon.length - on.s)) / hem.step);
   const at = hem.project(kart.x, kart.z, near, 34);
-  const back = early ? Math.abs(at.d) / hem.halfWidth + 0.12 < Math.abs(on.d) / lane.ribbon.halfWidth : Math.abs(at.d) < hem.halfWidth * 0.9 || on.s >= lane.ribbon.length - 1;
+  const back = early ? on.s < 0 || Math.abs(at.d) / hem.halfWidth + 0.12 < Math.abs(on.d) / lane.ribbon.halfWidth : Math.abs(at.d) < hem.halfWidth * 0.9 || on.s >= lane.ribbon.length - 1;
   if (back) Object.assign(kart, { route: -1, sample: at.i, s: at.s, d: at.d, ribbon: hem, zipPlan: race.karts.length > 1 ? null : kart.zipPlan });
 }
 

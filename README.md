@@ -9,7 +9,8 @@
 ![Hopkin tows the giant zip open while two rivals draw level](screenshots/01-cover.jpg)
 
 A kart racer on a giant sewing table. Eight stuffed animals race haberdashery (a baby shoe, a thimble, a bobbin, a
-pincushion) round the hems of four garments, and every garment has a giant zip that cuts off a corner of the track.
+pincushion) round the hems of sixteen garments, from a mitten to a pair of trousers, and every garment has a giant zip
+or two that cut off a corner of the track.
 
 ## The zip
 
@@ -39,8 +40,9 @@ pincushion) round the hems of four garments, and every garment has a giant zip t
 - Tuck in behind a rival for a slipstream. Hold the throttle on "1" for a fast start.
 - The chalk dashes on the ribbon mark the racing line.
 
-Race the four-track Grand Prix, a single race, or a time trial for gold, silver and bronze. Three levels set how fast the
-rivals are: on SLOW STITCH they also wait for anyone they have left behind, on LOCK STITCH you will need every drift.
+Race a Grand Prix for one of four cups (Button, Wool, Silk and Denim, four garments each), a single race on any of the
+sixteen tracks, or a time trial for gold, silver and bronze. Three levels set how fast the rivals are: on SLOW STITCH
+they also wait for anyone they have left behind, on LOCK STITCH you will need every drift.
 
 ## Run it
 
@@ -55,16 +57,16 @@ sounds are all made by the code in `game/src`.
 Each rule of the race has a file of its own in `game/src/race`, named for what it does:
 [`first-kart-opens-last-kart-shuts.js`](game/src/race/first-kart-opens-last-kart-shuts.js),
 [`longer-drift-longer-boost.js`](game/src/race/longer-drift-longer-boost.js),
-[`one-hit-one-spin.js`](game/src/race/one-hit-one-spin.js) and so on.
-[`grid-to-flag.js`](game/src/race/grid-to-flag.js) runs them in order, sixty times a second. The tracks are in `track`,
-the screens in `ui`, and the karts, scenery and renderer in `view`.
+[`one-hit-one-spin.js`](game/src/race/one-hit-one-spin.js) and so on. [`grid-to-flag.js`](game/src/race/grid-to-flag.js)
+runs them in order, sixty times a second. Each garment has its own file in `track/garments`, the screens are in `ui`,
+and the karts, scenery and renderer in `view`.
 
 ```sh
 node --test tests/
 ```
 
-The tests race all four tracks and check that every kart finishes, that no lap can be cheated, that the zip rule always
-holds, that each level is quicker than the last, and that one hit is one spin.
+The tests race all sixteen tracks, a cup to a file, and check that every kart finishes, that no lap can be cheated, that
+the zip rule always holds, that each level is quicker than the last, and that one hit is one spin.
 
 ---
 

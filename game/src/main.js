@@ -4,7 +4,7 @@ import { STEP } from './race/grid-to-flag.js';
 import { COUNTDOWN } from './race/grid-of-eight-and-countdown.js';
 import { RACERS } from './race/eight-racers.js';
 import { timeZips, timePar } from './race/time-every-zip-by-driving-it.js';
-import { TRACKS } from './track/four-garment-tracks.js';
+import { TRACKS } from './track/sixteen-garment-tracks.js';
 import { buildTrack } from './track/hem-and-zip-lanes.js';
 import { goHome, beginRace, finishRace } from './play/begin-and-finish-a-race.js';
 import { choose } from './play/choose-from-the-menu.js';

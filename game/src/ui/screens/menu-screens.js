@@ -2,12 +2,13 @@
 import { CREAM, GOLD, feltPatch } from '../felt-patches.js';
 import { drawPodium } from './cup-podium-screen.js';
 import { drawPause } from './pause-screen.js';
+import { drawCups } from './pick-a-cup-screen.js';
 import { drawTrack } from './pick-a-garment-screen.js';
 import { drawRacer } from './pick-a-racer-screen.js';
 import { drawResults } from './results-screen.js';
 import { drawTitle } from './title-screen.js';
 
-const SCREENS = { title: drawTitle, racer: drawRacer, track: drawTrack, results: drawResults, podium: drawPodium, pause: drawPause };
+const SCREENS = { title: drawTitle, racer: drawRacer, cup: drawCups, track: drawTrack, results: drawResults, podium: drawPodium, pause: drawPause };
 
 export class MenuScreens {
   constructor(portraits) { this.portraits = portraits; this.focus = 0; this.buttons = []; this.name = ''; }

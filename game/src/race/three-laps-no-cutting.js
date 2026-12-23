@@ -1,6 +1,6 @@
 // Counts laps from distance really driven along the hem, so no lap can be won by turning round on the line
 // or by cutting anything but an open zip. A zip lane counts as the stretch of hem it replaces.
-import { LAPS } from '../track/four-garment-tracks.js';
+import { LAPS } from '../track/sixteen-garment-tracks.js';
 
 /** Where a place in a zip lane counts as on the hem, from the table the track was built with. */
 export function laneToHem(track, lane, s) {
