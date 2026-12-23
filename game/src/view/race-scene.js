@@ -1,18 +1,26 @@
 // Puts a race on the stage: builds the world for a track once, then turns karts, zips, items and fluff
 // into the list of parts to draw each frame.
 import { sewTrack, plantPins, hangChevrons } from './track-mesh.js';
-import { spreadCloth, scatterHaberdashery, raiseHorizon, hangClouds, buildSewingMachine, buildFinishBanner, hangBunting, buildSpool } from './sewing-table.js';
-import { buildKart, WHEEL_AT } from './kart-models.js';
+import { spreadCloth } from './scenery/quilted-cloth-ground.js';
+import { scatterHaberdashery } from './scenery/scatter-haberdashery.js';
+import { raiseHorizon } from './scenery/quilted-hill-horizon.js';
+import { hangClouds } from './scenery/felt-clouds-on-threads.js';
+import { buildSewingMachine } from './scenery/sewing-machine-start-gate.js';
+import { buildFinishBanner } from './scenery/last-lap-finish-banner.js';
+import { hangBunting } from './scenery/start-straight-bunting.js';
+import { buildSpool } from './scenery/giant-haberdashery.js';
+import { buildKart } from './karts/build-kart.js';
+import { WHEEL_AT } from './karts/button-wheels.js';
 import { ZipGate, sliderHeight } from './zip-gate-mesh.js';
 import { buildItemMeshes, buildPocket, buildHotSeam, buildChalkPatch, buildBurst, buildTassel } from './item-models.js';
 import { PegCrowd } from './peg-crowd.js';
 import { ThreadAndFluff } from './thread-and-fluff.js';
 import { MeshMaker, THREAD } from './mesh-maker.js';
 import { chain, move, scale, stand, transform, turnX, turnY, turnZ, unit } from './matrices.js';
-import { RACERS } from '../race/racers.js';
-import { COUNTDOWN } from '../race/grid-start.js';
-import { LAPS } from '../track/track-list.js';
-import { THREAD_STAGES } from '../race/drift-boost.js';
+import { RACERS } from '../race/eight-racers.js';
+import { COUNTDOWN } from '../race/grid-of-eight-and-countdown.js';
+import { LAPS } from '../track/four-garment-tracks.js';
+import { THREAD_STAGES } from '../race/longer-drift-longer-boost.js';
 import { sewLetters } from '../ui/stitched-lettering.js';
 
 export const KART_SIZE = 1.04;

@@ -1,16 +1,16 @@
 // The promises the game makes, checked by racing: node --test tests/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { TRACKS, LAPS } from '../game/src/track/track-list.js';
-import { buildTrack } from '../game/src/track/track-ribbon.js';
-import { LEVELS } from '../game/src/race/rival-pace.js';
-import { RaceDay, STEP } from '../game/src/race/race-day.js';
-import { timeZips } from '../game/src/race/zip-stopwatch.js';
-import { hemDistance } from '../game/src/race/lap-counter.js';
-import { FITS_THROUGH, lastKart } from '../game/src/race/zip-shortcut.js';
-import { hitKart, stepSpin, GUARD_TIME } from '../game/src/race/spin-out.js';
-import { makeKart } from '../game/src/race/kart-physics.js';
-import { RACERS } from '../game/src/race/racers.js';
+import { TRACKS, LAPS } from '../game/src/track/four-garment-tracks.js';
+import { buildTrack } from '../game/src/track/hem-and-zip-lanes.js';
+import { LEVELS } from '../game/src/race/three-rival-levels.js';
+import { RaceDay, STEP } from '../game/src/race/grid-to-flag.js';
+import { timeZips } from '../game/src/race/time-every-zip-by-driving-it.js';
+import { hemDistance } from '../game/src/race/three-laps-no-cutting.js';
+import { FITS_THROUGH, lastKart } from '../game/src/race/first-kart-opens-last-kart-shuts.js';
+import { hitKart, stepSpin, GUARD_TIME } from '../game/src/race/one-hit-one-spin.js';
+import { makeKart } from '../game/src/race/make-kart.js';
+import { RACERS } from '../game/src/race/eight-racers.js';
 import { makeDice } from '../game/src/race/seeded-dice.js';
 
 const SEEDS = [1, 2, 3, 4, 5, 6];

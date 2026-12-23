@@ -1,7 +1,7 @@
 // Photographs the real item and kart models once at the start, for the round patch in the corner and the menus.
-import { ITEM_IDS } from '../race/items.js';
+import { ITEM_IDS } from '../race/six-items.js';
 import { identity, turnY, turnX, chain, move } from '../view/matrices.js';
-import { WHEEL_AT } from '../view/kart-models.js';
+import { WHEEL_AT } from '../view/karts/button-wheels.js';
 
 const SIZE = 256;
 

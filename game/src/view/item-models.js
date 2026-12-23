@@ -1,6 +1,6 @@
 // The six items, the denim pockets they wait in, and the hot seams, each a shape you can name at a glance.
 import { MeshMaker, FELT, DENIM, METAL, ENAMEL, THREAD, CHALK, GLOW } from './mesh-maker.js';
-import { chain, move, turnX, turnY, turnZ, scale } from './matrices.js';
+import { chain, move, turnX, turnZ } from './matrices.js';
 
 const TAU = Math.PI * 2;
 

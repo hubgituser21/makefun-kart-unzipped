@@ -52,6 +52,13 @@ Then open http://localhost:8080 in a desktop browser. It needs Node 22.18 or lat
 no build step, no libraries and no network requests. The WebGL2 renderer, models, cloth textures, lettering, music and
 sounds are all made by the code in `game/src`.
 
+Each rule of the race has a file of its own in `game/src/race`, named for what it does:
+[`first-kart-opens-last-kart-shuts.js`](game/src/race/first-kart-opens-last-kart-shuts.js),
+[`longer-drift-longer-boost.js`](game/src/race/longer-drift-longer-boost.js),
+[`one-hit-one-spin.js`](game/src/race/one-hit-one-spin.js) and so on.
+[`grid-to-flag.js`](game/src/race/grid-to-flag.js) runs them in order, sixty times a second. The tracks are in `track`,
+the screens in `ui`, and the karts, scenery and renderer in `view`.
+
 ```sh
 node --test tests/
 ```

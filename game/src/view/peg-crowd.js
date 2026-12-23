@@ -2,9 +2,9 @@
 // and here and there round the hem. They hop, and hop higher when a kart comes by.
 import { MeshMaker, FELT, THREAD, ENAMEL } from './mesh-maker.js';
 import { move } from './matrices.js';
-import { clothHeight } from './sewing-table.js';
+import { clothHeight } from './scenery/quilted-cloth-ground.js';
 import { onAnotherRibbon } from './track-mesh.js';
-import { PIN_ROOM } from '../race/kart-physics.js';
+import { PIN_ROOM } from '../race/bounce-off-the-pins.js';
 import { makeDice } from '../race/seeded-dice.js';
 
 const MOST = 520, ROWS = [1.9, 3.4, 4.9], GAP = 1.6, FAR = 170;

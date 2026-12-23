@@ -1,8 +1,8 @@
 // Sews the ribbon you race on: navy grosgrain with thick white piping and stitches at both hems, satin zip
 // lanes, a row of dressmaking pins with a thread strung between them, the chalked racing line and the start line.
 import { MeshMaker, RIBBON, SATIN, THREAD, FELT, METAL, ENAMEL, CHALK } from './mesh-maker.js';
-import { chain, move, stand, turnX, turnY, turnZ } from './matrices.js';
-import { PIN_ROOM } from '../race/kart-physics.js';
+import { chain, move, stand, turnX, turnY } from './matrices.js';
+import { PIN_ROOM } from '../race/bounce-off-the-pins.js';
 
 const ROAD = '#2b2f63', PIPING = '#fffaf0', SATIN_LANE = '#ffbf1f';
 const HEADS = ['#e8402f', '#ffc21f', '#19b7a5', '#f0609a', '#fff4e0'];

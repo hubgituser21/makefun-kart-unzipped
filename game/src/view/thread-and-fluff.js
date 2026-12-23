@@ -1,7 +1,7 @@
 // Everything small that flies or lies about: cotton puffs from the wheels, snips of thread, confetti,
 // and the coloured stitches a drift sews into the ribbon.
 import { MeshMaker, FELT, THREAD } from './mesh-maker.js';
-import { THREAD_STAGES } from '../race/drift-boost.js';
+import { THREAD_STAGES } from '../race/longer-drift-longer-boost.js';
 import { makeDice } from '../race/seeded-dice.js';
 
 const PUFFS = 420, SNIPS = 700, SEAMS = 1100;

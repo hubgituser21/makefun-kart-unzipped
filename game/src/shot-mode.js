@@ -1,9 +1,9 @@
 // ?shot=cover|grid|hit|finish: runs the real race with the autopilot at the wheel until the moment asked for,
 // then draws that one frame. Nothing is posed: the same seed always reaches the same moment.
-import { RaceDay, STEP } from './race/race-day.js';
-import { COUNTDOWN } from './race/grid-start.js';
-import { zipInQuestion } from './race/zip-decision.js';
-import { ChaseCamera, sweepGrid, circleWinner } from './view/chase-camera.js';
+import { RaceDay, STEP } from './race/grid-to-flag.js';
+import { COUNTDOWN } from './race/grid-of-eight-and-countdown.js';
+import { zipInQuestion } from './race/pull-the-zip-or-stay-on-the-hem.js';
+import { sweepGrid, circleWinner } from './view/chase-camera.js';
 
 const SHOTS = {
   cover: { track: 'mitten', seed: 296, slot: 4, until: (r) => r.player.lap === 2 && r.player.pulling && r.zips[0].open > 0.662, slogan: true, counts: true },
