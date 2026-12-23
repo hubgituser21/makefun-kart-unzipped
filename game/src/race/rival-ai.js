@@ -49,11 +49,12 @@ function wantsItem(race, kart, brain) {
   }
 }
 
-/** Sideways place of the handiest full pocket coming up, if there is one. */
-function pocketAhead(race, kart, d) {
+/** Sideways place of the handiest full pocket coming up on the ribbon being followed, if there is one. */
+function pocketAhead(race, kart, d, route, from) {
   let best = null, bestOff = Infinity;
   for (const p of race.pockets) {
-    const ahead = (p.s - kart.s + race.track.length) % race.track.length, off = Math.abs(p.d - (d + kart.d) / 2);
+    if (p.route !== route) continue;
+    const ahead = route < 0 ? (p.s - from + race.track.length) % race.track.length : p.s - from, off = Math.abs(p.d - (d + kart.d) / 2);
     if (p.empty <= 0 && ahead > 3 && ahead < 42 && off < bestOff) { best = p.d; bestOff = off; }
   }
   return best;
@@ -76,7 +77,8 @@ export function driveRival(race, kart, brain, dt) {
   const aim = ribbon.at(from + look, {});
   const spread = kart.finished ? 0 : brain.lane * 1.5;
   let d = Math.max(-ribbon.halfWidth + 1.9, Math.min(ribbon.halfWidth - 1.9, aim.line + spread));
-  if (ribbon === track.hem && !kart.item && kart.dealing <= 0) d = pocketAhead(race, kart, d) ?? d;
+  const following = ribbon === track.hem ? -1 : zipAhead && kart.route < 0 ? zipAhead.index : kart.route;
+  if (!kart.item && kart.dealing <= 0) d = pocketAhead(race, kart, d, following, from) ?? d;
   for (const it of race.loose) {
     if (it.type !== 'chalk' || Math.hypot(it.x - kart.x, it.z - kart.z) > 26) continue;
     const at = ribbon.project(it.x, it.z, ribbon.index(Math.round(from / ribbon.step)), 30);

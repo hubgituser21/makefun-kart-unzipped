@@ -125,7 +125,7 @@ export class RaceScene {
     const t = this.time, list = [...this.world];
     const drop = race.clock < 0 ? Math.max(0, Math.sin(((-race.clock % 1) + 0.12) * Math.PI)) ** 3 : 0;
     this.needle.matrix = chain(this.machineAt, move(0, 12.4 - (race.clock < 0 && race.clock > -COUNTDOWN + 0.4 ? drop * 6.2 : 0), 0));
-    this.finishBanner.matrix = chain(this.machineAt, move(0, 9.9, 0), scale(1, Math.max(0.001, this.unrolled), 1));
+    this.finishBanner.matrix = chain(this.machineAt, move(0, 9.3, 0), scale(1, Math.max(0.001, this.unrolled), 1));
     for (const zip of race.zips) {
       const gate = this.gates[zip.index], tow = zip.puller ?? zip.shutter;
       const hold = tow && (tow.pulling || tow.shutting) ? [tow.x + Math.cos(tow.heading) * 1.5, tow.y + 1.35, tow.z + Math.sin(tow.heading) * 1.5] : null;

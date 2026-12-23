@@ -45,7 +45,7 @@ export class ThreadAndFluff {
   react(event) {
     const k = event.kart;
     if (event.type === 'spin') for (let i = 0; i < 26; i++) this.snip(k.x, k.y + 1, k.z, PARTY[i % 6], 7, 0, 0, 0.15);
-    if (event.type === 'hit') for (let i = 0; i < 6; i++) this.puff(event.x, event.y + 0.9, event.z, 0.42, '#fffaf0', 5);
+    if (event.type === 'hit') for (let i = 0; i < 5; i++) this.puff(event.x, event.y + 0.9, event.z, 0.3, '#fffaf0', 6);
     if (event.type === 'pocket') for (let i = 0; i < 14; i++) this.snip(event.x, event.y + 1.4, event.z, PARTY[i % 6], 5);
     if (event.type === 'pins' || event.type === 'bump') for (let i = 0; i < 5; i++) this.snip(k.x, k.y + 0.7, k.z, '#fff4e0', 4);
     if (event.type === 'boost') for (let i = 0; i < 14; i++) this.snip(k.x - Math.cos(k.heading) * 1.8, k.y + 0.6, k.z - Math.sin(k.heading) * 1.8, THREAD_STAGES[Math.max(1, event.stage)].color, 5, 0, 0, 0.15);

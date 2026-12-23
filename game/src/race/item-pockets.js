@@ -3,18 +3,19 @@ import { dealItem } from './items.js';
 
 const REFILL = 3.5, SHUFFLE = 0.9;
 
-/** Pockets in rows of four round the hem, never in a zip mouth, with an extra row on every stretch a zip cuts off. */
+/** Pockets in rows of four round the hem, with an extra row on every stretch a zip cuts off, and three in front of
+ * every zip: whoever pulls it open gets first pick. */
 export function layPockets(track) {
   const pockets = [], rows = Math.max(3, Math.round(track.length / 190));
   const clearOfForks = (s) => track.zips.every((z) => {
     const fromEntry = (s - z.entryS + track.length) % track.length, fromExit = (s - z.exitS + track.length) % track.length;
     return !(fromEntry < 60 || fromEntry > track.length - 22 || fromExit < 16 || fromExit > track.length - 44);
   });
-  const addRow = (s) => {
-    const c = track.hem.at(s);
-    for (let k = 0; k < 4; k++) {
-      const d = (k - 1.5) * track.halfWidth * 0.46;
-      pockets.push({ s, d, x: c.x - c.tz * d, z: c.z + c.tx * d, y: c.y, facing: Math.atan2(c.tz, c.tx), empty: 0 });
+  const addRow = (s, ribbon = track.hem, route = -1, across = 4) => {
+    const c = ribbon.at(s);
+    for (let k = 0; k < across; k++) {
+      const d = (k - (across - 1) / 2) * 3.05;
+      pockets.push({ route, s, d, x: c.x - c.tz * d, z: c.z + c.tx * d, y: c.y, facing: Math.atan2(c.tz, c.tx), empty: 0 });
     }
   };
   for (let r = 0; r < rows; r++) {
@@ -22,7 +23,7 @@ export function layPockets(track) {
     while (!clearOfForks(s)) s += 6;
     if (s < 78 + track.length - 60) addRow(s % track.length);
   }
-  for (const z of track.zips) addRow((z.entryS + z.span * 0.52) % track.length);
+  for (const z of track.zips) { addRow((z.entryS + z.span * 0.52) % track.length); addRow(z.gateS - 11, z.ribbon, z.index, 3); }
   return pockets;
 }
 

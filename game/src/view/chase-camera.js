@@ -21,7 +21,7 @@ export class ChaseCamera {
     const a = this.course + (back ? Math.PI : 0), c = Math.cos(a), s = Math.sin(a), far = 8.4 * this.back, j = this.shake * 0.35;
     return {
       eye: [kart.x - c * far + Math.sin(time * 71) * j, this.y + 4.7 * this.back + Math.sin(time * 83) * j, kart.z - s * far],
-      target: [kart.x + c * 8, this.y + 0.9 + (this.back - 1) * 4.2, kart.z + s * 8],
+      target: [kart.x + c * 8, this.y + 0.9 + (this.back - 1) * 3.2, kart.z + s * 8],
       fov: this.fov,
     };
   }
@@ -30,8 +30,8 @@ export class ChaseCamera {
 /** Before the start: sweep from the front of the grid round to behind the player. */
 export function sweepGrid(track, player, clock, countdown) {
   const t = Math.max(0, Math.min(1, 1 + clock / countdown)), swing = ease(Math.max(0, Math.min(1, (t - 0.52) / 0.42)));
-  const front = track.hem.at(7), row = track.hem.at(-6.5);
-  const from = { eye: [front.x, front.y + 4.9, front.z], target: [row.x, row.y + 2.5, row.z] };
+  const front = track.hem.at(5.4), row = track.hem.at(-6.5);
+  const from = { eye: [front.x, front.y + 4.7, front.z], target: [row.x, row.y + 2.45, row.z] };
   const c = Math.cos(player.course), s = Math.sin(player.course);
   const to = { eye: [player.x - c * 8.4, player.y + 4.7, player.z - s * 8.4], target: [player.x + c * 8, player.y + 1.5, player.z + s * 8] };
   const blend = (a, b) => a.map((v, i) => v + (b[i] - v) * swing);
@@ -41,6 +41,6 @@ export function sweepGrid(track, player, clock, countdown) {
 
 /** After the flag: circle the kart that finished, starting from the front. */
 export function circleWinner(kart, since) {
-  const a = kart.heading + 0.34 + since * 0.22, r = 10.4;
-  return { eye: [kart.x + Math.cos(a) * r, kart.y + 1.7, kart.z + Math.sin(a) * r], target: [kart.x, kart.y + 3.7 - Math.min(1, since * 0.5) * 1.6, kart.z], fov: 0.98 };
+  const a = kart.heading + 0.34 + since * 0.22, r = 8.9;
+  return { eye: [kart.x + Math.cos(a) * r, kart.y + 1.7, kart.z + Math.sin(a) * r], target: [kart.x, kart.y + 3.5 - Math.min(1, since * 0.5) * 1.6, kart.z], fov: 0.98 };
 }

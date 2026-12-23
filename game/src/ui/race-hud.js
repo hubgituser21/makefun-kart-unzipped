@@ -64,7 +64,7 @@ export class RaceHud {
     this.drawSpeed(pen, me, width, height, counts);
     this.drawItem(pen, me, height, time, counts);
     const floor = height - (counts ? 37 : 14);
-    if (slogan) SLOGAN.forEach((line, i) => writeText(pen, line, width / 2, 56 + i * 47, 33, { align: 'center', color: i ? CREAM : GOLD, thread: i ? RED : INK, weight: 1.35, rim: 1 }));
+    if (slogan) SLOGAN.forEach((line, i) => writeText(pen, line, width / 2, 50 + i * 44, 32, { align: 'center', color: i ? CREAM : GOLD, thread: i ? RED : INK, weight: 1.35, rim: 1 }));
     if (race.clock >= 0 && !me.finished) this.drawDecision(pen, race, me, width, floor);
     if (counts) writeText(pen, contentCount(), width / 2, height - 12, 18, { align: 'center', color: CREAM, weight: 1.15, rim: 1.1 });
     this.drawCountdown(pen, race, width, height);
@@ -141,13 +141,13 @@ export class RaceHud {
     if (!choice) return;
     const sides = choice.hemGoesLeft ? ['hem', 'zip'] : ['zip', 'hem'], size = [28, 22];
     const widths = sides.map((s) => Math.max(measureText(choice[s].title, size[0]), measureText(choice[s].detail, size[1])) + 48);
-    const total = widths[0] + widths[1] + 16, h = 90, y = floor - h;
+    const total = widths[0] + widths[1] + 16, h = 86, y = floor - h;
     let x = width / 2 - total / 2;
     sides.forEach((s, i) => {
       const picked = choice.taken === s || (!choice.taken && s === 'zip');
       feltPatch(pen, x, y, widths[i], h, s === 'zip' ? RED : NAVY, { stitch: picked ? GOLD : CREAM });
-      writeText(pen, choice[s].title, x + widths[i] / 2, y + 42, size[0], { align: 'center', color: s === 'zip' ? GOLD : CREAM, weight: 1.4, rim: 0.8 });
-      writeText(pen, choice[s].detail, x + widths[i] / 2, y + 74, size[1], { align: 'center', color: CREAM, edge: null, weight: 1.15 });
+      writeText(pen, choice[s].title, x + widths[i] / 2, y + 40, size[0], { align: 'center', color: s === 'zip' ? GOLD : CREAM, weight: 1.4, rim: 0.8 });
+      writeText(pen, choice[s].detail, x + widths[i] / 2, y + 71, size[1], { align: 'center', color: CREAM, edge: null, weight: 1.15 });
       x += widths[i] + 16;
     });
   }
@@ -164,7 +164,7 @@ export class RaceHud {
     const { text, color, left, all, low: atFoot } = this.banner, grow = Math.min(1, (all - left) * 7), fade = Math.min(1, left * 4);
     pen.save();
     pen.globalAlpha = fade;
-    writeText(pen, text, width / 2, height * (atFoot ? 0.945 : low ? 0.34 : 0.27), 64 * (1.25 - 0.25 * grow), { align: 'center', color, thread: INK, weight: 1.5, rim: 0.8 });
+    writeText(pen, text, width / 2, height * (atFoot ? 0.955 : low ? 0.34 : 0.95), 60 * (1.25 - 0.25 * grow), { align: 'center', color, thread: INK, weight: 1.5, rim: 0.8 });
     pen.restore();
   }
 }
