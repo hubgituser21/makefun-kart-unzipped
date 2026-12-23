@@ -5,7 +5,7 @@ export const TRACKS = [
   {
     id: 'mitten', name: 'MITTEN MILE', blurb: 'The zip cuts off the thumb.',
     halfWidth: 6.6, scale: 1.18,
-    cloth: '#14ab98', table: '#f27d9b', patches: ['#0f9688', '#f06a4d', '#6fd3bd', '#f7ead0'], sky: ['#ffeec2', '#45b1ec'],
+    cloth: '#14ab98', table: '#f27d9b', patches: ['#0f9688', '#f06a4d', '#6fd3bd', '#f7ead0'], sky: ['#dcf3ff', '#2f9fee'],
     hem: [[-58, 70], [-62, 20], [-62, -35], [-48, -88], [-5, -112], [36, -92], [47, -48], [48, -8], [58, 6], [74, 1], [90, -6], [101, 4],
       [97, 23], [80, 43], [64, 63], [55, 88], [44, 112], [14, 124], [-30, 121], [-52, 102]],
     zips: [{ lane: [[47, -36], [48, -8], [50, 20], [54, 50], [57, 82]], gate: 0.62 }],
@@ -14,7 +14,7 @@ export const TRACKS = [
   {
     id: 'sock', name: 'SOCK HOP', blurb: 'Skip the whole foot, if the zip is open.',
     halfWidth: 6.4, scale: 1.24,
-    cloth: '#ee5a3f', table: '#5cc4b4', patches: ['#d8452f', '#f7b52c', '#f7ead0', '#f58ea6'], sky: ['#ffe9c4', '#ffb14f'],
+    cloth: '#ee5a3f', table: '#5cc4b4', patches: ['#d8452f', '#f7b52c', '#f7ead0', '#f58ea6'], sky: ['#d3ecff', '#4a93f0'],
     hem: [[40, 58], [37, 10], [36, -40], [33, -84], [9, -102], [-15, -86], [-17, -45], [-18, -6], [-29, 12], [-44, 18], [-58, 27], [-66, 43],
       [-60, 60], [-42, 72], [-18, 81], [10, 95], [36, 93], [49, 78]],
     zips: [{ lane: [[-17, -28], [-18, -6], [-19, 22], [-15, 52], [0, 80], [18, 97]], gate: 0.52 }],

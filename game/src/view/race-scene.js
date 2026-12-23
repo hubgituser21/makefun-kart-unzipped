@@ -5,6 +5,7 @@ import { spreadCloth, scatterHaberdashery, raiseHorizon, hangClouds, buildSewing
 import { buildKart, WHEEL_AT } from './kart-models.js';
 import { ZipGate } from './zip-gate-mesh.js';
 import { buildItemMeshes, buildPocket, buildHotSeam, buildChalkPatch, buildBurst, buildTassel } from './item-models.js';
+import { PegCrowd } from './peg-crowd.js';
 import { ThreadAndFluff } from './thread-and-fluff.js';
 import { MeshMaker, THREAD } from './mesh-maker.js';
 import { chain, move, scale, stand, turnX, turnY, turnZ, unit } from './matrices.js';
@@ -38,12 +39,14 @@ export class RaceScene {
     const { stage } = this, { def } = track;
     for (const p of this.world) stage.drop(p.mesh);
     for (const g of this.gates ?? []) for (const mesh of [g.flaps, g.cord, g.teeth, g.slider, g.tab, g.handle, g.trim]) stage.drop(mesh);
+    this.crowd?.drop();
     this.track = track;
     const seed = def.id.length * 131 + def.name.length, machine = buildSewingMachine(), line = track.hem.at(0);
     this.machineAt = stand(line.x, line.y, line.z, Math.atan2(line.tz, line.tx));
     machine.frame.paint('#e8402f', THREAD).within(chain(move(2.2, 12.85, 2.95)), (m) => sewLetters(m, 'UNZIPPED GP', 1.5, 0.19));
     machine.frame.within(chain(move(2.2, 12.85, -2.95), turnY(Math.PI)), (m) => sewLetters(m, 'UNZIPPED GP', 1.5, 0.19));
-    this.world = [spreadCloth(track), sewTrack(track), plantPins(track), hangChevrons(track), scatterHaberdashery(track, seed), hangBunting(track)].map((m) => ({ mesh: stage.upload(m) }));
+    this.crowd = new PegCrowd(stage, track, seed);
+    this.world = [spreadCloth(track), sewTrack(track), plantPins(track), hangChevrons(track), scatterHaberdashery(track, seed, this.crowd.spots), hangBunting(track)].map((m) => ({ mesh: stage.upload(m) }));
     this.world.push({ mesh: stage.upload(raiseHorizon(track, seed)), flat: true }, { mesh: stage.upload(hangClouds(track, seed)), flat: true });
     this.world.push({ mesh: stage.upload(machine.frame), matrix: this.machineAt }, { mesh: stage.upload(machine.needle), matrix: this.machineAt });
     this.needle = this.world[this.world.length - 1];
@@ -99,7 +102,7 @@ export class RaceScene {
 
   /** The three best of the cup, each on a spool of thread. */
   podiumParts(ranking) {
-    const at = this.track.hem.at(6), heading = Math.atan2(at.tz, at.tx), list = [...this.world, ...this.fluff.parts()];
+    const at = this.track.hem.at(6), heading = Math.atan2(at.tz, at.tx), list = [...this.world, ...this.crowd.parts([], this.time, [at.x, 0, at.z]), ...this.fluff.parts()];
     this.podiumSpools ??= [5.2, 3.8, 2.8].map((h, i) => { const m = new MeshMaker(); buildSpool(m, 2.6, h, ['#ffc21f', '#cfd6e2', '#d98a4a'][i]); return this.stage.upload(m); });
     ranking.forEach((index, i) => {
       const side = [0, -6, 6][i], x = at.x - at.tz * side, z = at.z + at.tx * side, h = [5.2, 3.8, 2.8][i], hop = Math.abs(Math.sin(this.time * 3 + i)) * 0.5;
@@ -122,7 +125,7 @@ export class RaceScene {
 
   /** Everything in view, as parts for the stage. */
   parts(race) {
-    const t = this.time, list = [...this.world];
+    const t = this.time, list = [...this.world, ...this.crowd.parts(race.karts, t, this.eye ?? [0, 0, 0])];
     const drop = race.clock < 0 ? Math.max(0, Math.sin(((-race.clock % 1) + 0.12) * Math.PI)) ** 3 : 0;
     this.needle.matrix = chain(this.machineAt, move(0, 12.4 - (race.clock < 0 && race.clock > -COUNTDOWN + 0.4 ? drop * 6.2 : 0), 0));
     this.finishBanner.matrix = chain(this.machineAt, move(0, 9.3, 0), scale(1, Math.max(0.001, this.unrolled), 1));
@@ -151,7 +154,7 @@ export class RaceScene {
     for (const { kart, age } of this.bursts) {
       const b = { x: kart.x, y: kart.y + 1.7, z: kart.z, age };
       const facing = Math.atan2(ex - b.x, ez - b.z), rise = Math.atan2(ey - b.y, Math.hypot(ex - b.x, ez - b.z)), pop = Math.min(1, b.age * 11) * (b.age > 0.36 ? 1 - (b.age - 0.36) / 0.14 : 1);
-      list.push({ mesh: this.burst, matrix: chain(move(b.x, b.y, b.z), turnY(facing), turnX(-rise), move(0, 0, -1.9), turnZ(b.age * 0.9), scale(2.05 * Math.max(0.01, pop))) });
+      list.push({ mesh: this.burst, matrix: chain(move(b.x, b.y, b.z), turnY(facing), turnX(-rise), move(0, 0, -1.9), turnZ(b.age * 0.9), scale(2.5 * Math.max(0.01, pop))) });
     }
     list.push(...this.looseParts(race), ...this.fluff.parts());
     return list;

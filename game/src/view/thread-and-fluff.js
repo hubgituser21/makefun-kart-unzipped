@@ -24,7 +24,7 @@ export class ThreadAndFluff {
 
   puff(x, y, z, size, color = '#fffaf0', drift = 1) {
     const d = this.dice;
-    if (this.puffs.length < PUFFS) this.puffs.push({ x, y, z, vx: d.between(-1, 1) * drift, vy: d.between(0.6, 2) * drift, vz: d.between(-1, 1) * drift, size: size * d.between(0.7, 1.25), age: 0, life: d.between(0.35, 0.7), rgb: rgb(color) });
+    if (this.puffs.length < PUFFS) this.puffs.push({ x, y, z, vx: d.between(-1, 1) * drift, vy: d.between(0.6, 2) * drift, vz: d.between(-1, 1) * drift, size: size * d.between(0.5, 0.95), age: 0, life: d.between(0.35, 0.7), rgb: rgb(color) });
   }
 
   snip(x, y, z, color, speed = 6, vx = 0, vz = 0, size = 0.12) {

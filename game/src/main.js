@@ -6,7 +6,7 @@ import { CupStandings } from './race/cup-standings.js';
 import { keepTime, medalFor } from './race/best-times.js';
 import { zipInQuestion } from './race/zip-decision.js';
 import { RACERS } from './race/racers.js';
-import { TRACKS, findTrack } from './track/track-list.js';
+import { TRACKS } from './track/track-list.js';
 import { buildTrack } from './track/track-ribbon.js';
 import { Stage } from './view/gl-stage.js';
 import { RaceScene } from './view/race-scene.js';
@@ -54,8 +54,8 @@ class UnzippedGP {
 
   start() {
     this.goHome();
-    this.last = performance.now();
-    const frame = (now) => { this.frame(Math.min(0.1, (now - this.last) / 1000)); this.last = now; requestAnimationFrame(frame); };
+    this.last = null; // the first frame's clock can be earlier than now, and time must never run backwards
+    const frame = (now) => { this.frame(Math.max(0, Math.min(0.1, (now - (this.last ?? now)) / 1000))); this.last = now; requestAnimationFrame(frame); };
     requestAnimationFrame(frame);
   }
 
@@ -157,6 +157,7 @@ class UnzippedGP {
       for (const e of race.events) {
         this.sound.react(e, race.player);
         if ((e.type === 'spin' || e.type === 'bump' || e.type === 'pins') && e.kart === race.player) this.camera.jolt(e.type === 'spin' ? 1 : 0.4);
+        if (e.type === 'hit' && e.by === race.player && e.kart !== race.player) this.camera.glance(e.kart);
       }
       const n = Math.ceil(-race.clock);
       if (race.clock < 0 && n < this.beeped && n <= 3) { this.beeped = n; this.sound.beep(); }

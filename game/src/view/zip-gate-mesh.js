@@ -3,7 +3,7 @@
 import { MeshMaker, DENIM, METAL, THREAD, FELT, ENAMEL } from './mesh-maker.js';
 import { chain, move, turnX, turnY, turnZ, scale, stand, transform } from './matrices.js';
 
-const TALL = 15.4, WIDE = 20, DEEP = 1.9, MOUTH = 6.3, PITCH = 1.16, TAPE = 1.5;
+const TALL = 15.4, WIDE = 20, DEEP = 1.9, MOUTH = 6.3, PITCH = 1.44, TOOTH = 1.36, TAPE = 1.5;
 const LOW = 1.9, HIGH = 12.2;
 const TOOTH_ROWS = Math.floor((TALL - 1.5) / PITCH);
 
@@ -134,10 +134,10 @@ export class ZipGate {
       const y = 0.35 + (row + (side > 0 ? 0.5 : 0)) * PITCH, v = Math.min(0.97, (y + 1.2) / (TALL + 1.2));
       const p = flapPoint(side, 0, v, 1, open), q = flapPoint(side, 0, Math.min(0.99, v + 0.02), 1, open);
       const tilt = Math.atan2(q[0] - p[0], q[1] - p[1]), inward = open > 0 && mouthAt(p[1], open) > 0.05 ? 0.2 : 0.34;
-      const w = transform(this.matrix, [p[0] - side * (inward - 0.62), p[1], p[2] + 0.28]);
+      const w = transform(this.matrix, [p[0] - side * (inward - 0.62) * TOOTH, p[1], p[2] + 0.34]);
       const a = side < 0 ? -tilt : Math.PI - tilt, b = -heading - Math.PI / 2;
       const qz = [0, 0, Math.sin(a / 2), Math.cos(a / 2)], qy = [0, Math.sin(b / 2), 0, Math.cos(b / 2)];
-      floats.set([w[0], w[1], w[2], 1, qy[3] * qz[0] + qy[1] * qz[2], qy[1] * qz[3], qy[3] * qz[2], qy[3] * qz[3], 1, 0.8, 0.16, 1], k++ * 12);
+      floats.set([w[0], w[1], w[2], TOOTH, qy[3] * qz[0] + qy[1] * qz[2], qy[1] * qz[3], qy[3] * qz[2], qy[3] * qz[3], 1, 0.8, 0.16, 1], k++ * 12);
     }
     this.stage.fillCrowd(this.teeth, floats, k);
   }

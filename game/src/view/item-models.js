@@ -1,5 +1,5 @@
 // The six items, the denim pockets they wait in, and the hot seams, each a shape you can name at a glance.
-import { MeshMaker, FELT, DENIM, METAL, ENAMEL, THREAD, CHALK, SATIN } from './mesh-maker.js';
+import { MeshMaker, FELT, DENIM, METAL, ENAMEL, THREAD, CHALK, GLOW } from './mesh-maker.js';
 import { chain, move, turnX, turnY, turnZ, scale } from './matrices.js';
 
 const TAU = Math.PI * 2;
@@ -92,8 +92,8 @@ export function buildTassel(color) {
 /** The felt star that pops up behind anything that has just been hit. */
 export function buildBurst() {
   const m = new MeshMaker(), star = (points, out, inn, turn = 0) => Array.from({ length: points * 2 }, (_, i) => { const a = (i / (points * 2)) * TAU + turn, q = i % 2 ? inn : out * (1 + 0.12 * Math.sin(i * 2.3)); return [Math.cos(a) * q, Math.sin(a) * q]; });
-  m.paint('#ff3d2e', FELT).cutout(star(11, 1.7, 1.08), 0.16, 0.05);
-  m.paint('#ffc21f', FELT).within(move(0, 0, 0.14), (k) => k.cutout(star(11, 1.32, 0.82, 0.14), 0.14, 0.04));
-  m.paint('#fffaf0', FELT).within(move(0, 0, 0.26), (k) => k.cutout(star(11, 0.9, 0.56, 0.02), 0.12, 0.04));
+  m.paint('#ff3a24', GLOW).cutout(star(11, 1.7, 1.08), 0.16, 0.05);
+  m.paint('#ffc414', GLOW).within(move(0, 0, 0.14), (k) => k.cutout(star(11, 1.32, 0.82, 0.14), 0.14, 0.04));
+  m.paint('#fff6dc', GLOW).within(move(0, 0, 0.26), (k) => k.cutout(star(11, 0.9, 0.56, 0.02), 0.12, 0.04));
   return m;
 }
